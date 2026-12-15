@@ -162,3 +162,11 @@ footer a:focus-visible{outline-color:var(--yellow)}
 }
 @media(prefers-reduced-motion:reduce){.motion-ready .six-seven .letter-held{transform:rotate(-3deg)!important}}
 @keyframes letter-slide{from{transform:translateY(21px) rotate(2deg)}to{transform:translateY(0) rotate(-3deg)}}
+
+.signup-art{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--cream);padding:10px 10px 0}
+.signup-art img{width:100%;min-width:0;height:auto;aspect-ratio:1.35;object-fit:contain;background:white;display:block;border-radius:4px}
+.signup-art img:last-child{grid-column:1/-1;aspect-ratio:1}
+.signup-art img:first-child{transform:rotate(-5deg)}
+.signup-art img:nth-child(3){transform:rotate(5deg)}
+.six-seven .letter{position:relative}
+.journey{overflow-x:clip}
