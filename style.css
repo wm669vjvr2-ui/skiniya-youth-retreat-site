@@ -163,10 +163,26 @@ footer a:focus-visible{outline-color:var(--yellow)}
 @media(prefers-reduced-motion:reduce){.motion-ready .six-seven .letter-held{transform:rotate(-3deg)!important}}
 @keyframes letter-slide{from{transform:translateY(21px) rotate(2deg)}to{transform:translateY(0) rotate(-3deg)}}
 
-.signup-art{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--cream);padding:10px 10px 0}
-.signup-art img{width:100%;min-width:0;height:auto;aspect-ratio:1.35;object-fit:contain;background:white;display:block;border-radius:4px}
-.signup-art img:last-child{grid-column:1/-1;aspect-ratio:1}
-.signup-art img:first-child{transform:rotate(-5deg)}
-.signup-art img:nth-child(3){transform:rotate(5deg)}
+/* Two loose prints on each side of the invitation. */
+.letter-held{width:min(62vw,360px)}
+.signup-art{position:absolute;inset:0;pointer-events:none}
+.signup-art img{
+  position:absolute;width:min(13.5vw,132px);aspect-ratio:1;object-fit:contain;
+  background:white;border:3px solid white;border-radius:4px;box-shadow:1px 4px 9px #5a1a4c30
+}
+.signup-art img:nth-child(odd){right:105%}
+.signup-art img:nth-child(even){left:105%}
+.signup-art img:nth-child(-n+2){bottom:60%}
+.signup-art img:nth-child(n+3){top:60%}
+.signup-art img:first-child{transform:rotate(-8deg)}
+.signup-art img:nth-child(2){transform:rotate(11deg)}
+.signup-art img:nth-child(3){transform:rotate(9deg)}
+.signup-art img:last-child{transform:rotate(-4deg)}
 .six-seven .letter{position:relative}
 .journey{overflow-x:clip}
+@media(max-width:600px){
+  .six-seven .letter{padding:18px 5px 24px}
+  .six-seven .register{font-size:clamp(13px,3.9vw,16px);padding:12px 5px}
+  .letter-palm{font-size:20vw}
+  .six-seven .letter-stamp{right:1px;width:29px}
+}
