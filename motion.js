@@ -25,15 +25,13 @@ function measure() {
     const message = messages[index];
     return y(message.offsetParent, message.offsetTop + message.offsetHeight / 2);
   };
-  const narrow = width < 530;
-  positions = [
-    [width * .46, 12], [width * .61, messageY(0)],
-    [width * (narrow ? .48 : .76), messageY(0) + 80],
-    [width * (narrow ? .50 : .26), messageY(1)],
-    [width * (narrow ? .43 : .40), messageY(1) + 80],
-    [width * (narrow ? .55 : .71), messageY(2)],
-    [width * .43, y(arrival, 75)],
-  ];
+  // Keep the route in the gutter, curving toward each new stop.
+  const center = width / 2;
+  const bend = Math.min(16, width * .014);
+  positions = [[center, 10], ...stops.map((stop, index) => [
+    center + (stop.classList.contains("stop-reverse") ? -bend : bend),
+    messageY(index),
+  ]), [center, y(arrival, 75)]];
   const dots = positions.map(([x, y], index) => {
     if (!index) return `M ${x} ${y}`;
     const [previousX, previousY] = positions[index - 1];
@@ -57,15 +55,14 @@ function draw() {
   const [x1, y1] = positions[index];
   const t = (target - y0) / (y1 - y0);
   const curve = t * t * (3 - 2 * t);
-  const drift = Math.sin(t * Math.PI * 2) * Math.min(journey.clientWidth * .04, 33);
   const facing = x1 >= x0 ? 1 : -1;
   const angle = Math.sin(t * Math.PI) * 12 * facing;
-  bus.style.transform = `translate(${x0 + (x1 - x0) * curve + drift}px,${target}px) translate(-50%,-50%) rotate(${angle}deg) scaleX(${facing})`;
+  bus.style.transform = `translate(${x0 + (x1 - x0) * curve}px,${target}px) translate(-50%,-50%) rotate(${angle}deg) scaleX(${facing})`;
   bus.style.opacity = target >= end - 4 ? "0" : "1";
 
   stops.forEach((stop, index) => {
-    const [, stopY] = positions[index * 2 + 1];
-    stop.classList.toggle("reached", target >= stopY);
+    const [, stopY] = positions[index + 1];
+    stop.classList.toggle("reached", target + 12 >= stopY);
   });
   arrival.classList.toggle("reached", target >= end - 4);
   if (!registration.classList.contains("reached") && registration.getBoundingClientRect().top < view * .68) {
