@@ -6,6 +6,14 @@ const messages = stops.map((stop) => stop.querySelector(".message"));
 const arrival = document.querySelector(".arrival");
 const registration = document.querySelector(".six-seven");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const gesture = registration.querySelector(".six-seven-gesture");
+function playGesture() {
+  if (reduceMotion.matches) return;
+  registration.classList.remove("playing");
+  void gesture.offsetWidth;
+  registration.classList.add("playing");
+}
+gesture.addEventListener("click", playGesture);
 let positions = [];
 let frame;
 
@@ -60,8 +68,9 @@ function draw() {
     stop.classList.toggle("reached", target >= stopY);
   });
   arrival.classList.toggle("reached", target >= end - 4);
-  if (registration.getBoundingClientRect().top < view * .68) {
+  if (!registration.classList.contains("reached") && registration.getBoundingClientRect().top < view * .68) {
     registration.classList.add("reached");
+    playGesture();
   }
 }
 
@@ -70,6 +79,8 @@ function schedule() {
 }
 
 function updatePreference() {
+  gesture.disabled = reduceMotion.matches;
+  if (reduceMotion.matches) registration.classList.remove("playing");
   document.documentElement.classList.toggle("motion-ready", !reduceMotion.matches);
   schedule();
 }

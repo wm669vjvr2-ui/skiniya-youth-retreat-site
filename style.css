@@ -142,13 +142,10 @@ footer a:focus-visible{outline-color:var(--yellow)}
   font:700 clamp(68px,14vw,114px)/.9 Oswald,sans-serif;
   clip-path:polygon(1% 3%,96% 0,100% 93%,2% 100%)
 }
-.motion-ready .six-seven.reached .six-beat{animation:six-seven-bob .58s ease-in-out 3 alternate}
-.motion-ready .six-seven.reached .seven-beat{animation:six-seven-bob .58s ease-in-out 3 alternate-reverse}
-@keyframes six-seven-bob{from{transform:translateY(-9px) rotate(-5deg)}to{transform:translateY(9px) rotate(5deg)}}
 .letter-held{position:relative;max-width:360px;margin:8px auto clamp(50px,12vw,88px);transform:rotate(-3deg)}
 .six-seven .letter{padding:19px 12px 24px;transform:none}
 .letter-palm{
-  position:absolute;z-index:1;bottom:-.55em;font-size:clamp(94px,20vw,180px);
+  position:absolute;z-index:1;bottom:-.72em;font-size:clamp(94px,20vw,180px);
   line-height:1;pointer-events:none;filter:drop-shadow(1px 3px 0 #833b3b55)
 }
 .letter-palm-left{left:-.1em;transform:rotate(-15deg)}
@@ -185,4 +182,21 @@ footer a:focus-visible{outline-color:var(--yellow)}
   .six-seven .register{font-size:clamp(13px,3.9vw,16px);padding:12px 5px}
   .letter-palm{font-size:20vw}
   .six-seven .letter-stamp{right:1px;width:29px}
+}
+
+.six-seven-gesture{width:100%;border:0;background:transparent;color:inherit}
+.motion-ready .six-seven-gesture{cursor:pointer}
+.six-seven-gesture:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
+.motion-ready .playing .six-seven-beat,
+.motion-ready .playing .letter-palm{
+  animation:balance 1.04s ease-in-out 3;
+  --lift:clamp(11px,2vw,19px);
+  --tilt:-8deg;
+}
+.motion-ready .playing .letter-palm{--lift:clamp(6px,1vw,10px);--tilt:-5deg}
+.motion-ready .playing :is(.seven-beat,.letter-palm-right){animation-direction:reverse}
+@keyframes balance{
+  0%,50%,100%{translate:0 0;rotate:0deg;scale:1}
+  25%{translate:0 calc(-1 * var(--lift));rotate:var(--tilt);scale:1.06}
+  75%{translate:0 calc(var(--lift) * .42);rotate:calc(-1 * var(--tilt));scale:.97}
 }
